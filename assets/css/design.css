@@ -1,0 +1,129 @@
+/* Design system: colors, spacing, components */
+:root{
+  --brand: #0d6efd; /* Bootstrap primary */
+  --bg: #f4f6f8;
+  --card-bg: #ffffff;
+  --muted: #6c757d;
+}
+
+body { background: var(--bg); color: #222; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+/* Cards */
+.card { border: 0; background: var(--card-bg); box-shadow: 0 1px 2px rgba(16,24,40,0.05); border-radius: 0.5rem; }
+.card .card-title { color: var(--brand); }
+
+/* Buttons */
+.btn-primary { background: linear-gradient(90deg, var(--brand), #0069d9); border: none; transition: transform .12s ease, box-shadow .12s ease; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(13,110,253,0.12); }
+.btn-link { color: var(--brand); }
+
+/* Sidebar visual tweaks */
+.sidebar { border-right: 1px solid rgba(0,0,0,0.04); transition: width .18s ease; }
+.sidebar .nav-link { padding: 0.6rem 1.1rem; border-radius: 0.375rem; transition: background .12s ease, color .12s ease, transform .12s ease; display:flex; align-items:center; gap:.5rem; }
+.sidebar .nav-link .bi { margin-right: 0.5rem; font-size:1.05rem; }
+.sidebar .nav-link:hover { background: rgba(13,110,253,0.06); transform: translateX(4px); }
+.sidebar .nav-link:focus { outline: 2px solid rgba(13,110,253,0.15); outline-offset: 2px; }
+.sidebar .nav-link.active { background: linear-gradient(90deg, rgba(13,110,253,0.12), rgba(13,110,253,0.06)); color: var(--brand); font-weight: 700; }
+
+/* nav-text collapse */
+.nav-text { transition: opacity .15s ease, transform .15s ease; white-space: nowrap; }
+/* When collapsed, hide labels to avoid layout shrink issues */
+body.sidebar-collapsed .nav-text { display: none !important; opacity: 0 !important; transform: none !important; }
+body.sidebar-collapsed .sidebar { width: 68px; }
+body.sidebar-collapsed .sidebar .navbar-brand { display:none; }
+body.sidebar-collapsed .logo-samples { opacity:.6; transform:scale(.9); }
+
+/* Hover expand when collapsed (desktop) */
+body.sidebar-collapsed .sidebar:hover { width: 260px; }
+body.sidebar-collapsed .sidebar:hover .nav-text { display: inline-block !important; opacity: 1; transform:none; }
+
+/* Ensure nav labels show when the sidebar is opened on small screens */
+body.sidebar-open .nav-text { display: inline-block !important; opacity: 1 !important; transform: none !important; white-space: nowrap !important; }
+body.sidebar-open .sidebar { transform: translateX(0) !important; width: 260px !important; }
+body.sidebar-open .sidebar-backdrop { display:block !important; }
+
+/* Header / main spacing */
+.main-content { padding-top: 1.5rem; }
+
+/* Hide sidebar on pages that should be distraction-free (login/register) */
+body.no-sidebar .sidebar { display: none !important; }
+body.no-sidebar .main-content { margin-left: 0 !important; width: 100% !important; padding-left: 1rem !important; padding-right: 1rem !important; }
+body.no-sidebar #sidebarToggle, body.no-sidebar #collapseToggle { display: none !important; }
+
+/* Table */
+.table { background: #fff; }
+.table thead th { border-bottom: 2px solid rgba(0,0,0,0.04); }
+.table tbody tr:hover { background: rgba(0,0,0,0.02); transform: translateY(-1px); transition: background .12s ease, transform .12s ease; }
+
+/* Fix: ensure nav labels don't wrap into vertical single-letter lines when shown */
+.nav-text { white-space: nowrap; display: inline-block; }
+
+/* Auth card and heading fixes */
+.auth-card { max-width: 480px; margin: 0 auto; }
+.card .card-title { white-space: normal; word-break: normal; }
+
+/* Login two-column layout */
+.auth-layout { min-height: 100vh; display:flex; flex-wrap:wrap; }
+.auth-left, .auth-right { min-height: 100vh; display:flex; align-items:center; }
+.auth-left { background: #fff; }
+.auth-right { background: linear-gradient(180deg,#7c3aed,#8b5cf6); color: #fff; }
+.auth-left .w-100 { max-height: 100vh; overflow: hidden; }
+.auth-card { max-width: 540px; margin: 0 auto; max-height: calc(100vh - 120px); overflow: auto; }
+.auth-card .card-body { padding: 1.25rem; }
+.auth-illustration svg { max-width: 320px; width: 60%; height: auto; opacity: .95; }
+.auth-illustration .illustration-content h3 { color: rgba(255,255,255,.95); }
+.auth-illustration .illustration-content p { color: rgba(255,255,255,.85); }
+.auth-illustration .illustration-content { max-height: calc(100vh - 80px); overflow: hidden; }
+
+.google-btn { border-color: rgba(0,0,0,0.08); }
+
+@media (max-width: 767.98px) {
+  .auth-right { display: none !important; }
+  .auth-layout { padding-top: 2rem; }
+  .auth-left { padding-top: 1rem; padding-bottom: 1rem; }
+  /* Make buttons full-width and stack nicely on small screens */
+  .auth-card .btn-lg { width: 100%; }
+  .auth-card .btn + .btn { margin-top: .5rem; }
+  .auth-card .card-body { padding: 1rem; }
+  .card-title { font-size: 1.25rem; margin-bottom: .5rem; }
+}
+
+/* Shrink text and spacing on very short viewports */
+@media (max-height: 700px) {
+  .card-title { font-size: 1.05rem; }
+  .auth-left .text-muted, .auth-illustration .small { font-size: .85rem; }
+  .auth-card .card-body { padding: .75rem; }
+}
+
+/* Ensure no unexpected vertical scroll on login pages */
+body.no-sidebar { overflow: hidden; }
+body.no-sidebar .main-content { overflow: hidden; }
+body.no-sidebar .auth-left .w-100 { overflow: auto; -webkit-overflow-scrolling: touch; }
+
+
+
+/* Small-screen sidebar slide-in */
+@media (max-width: 767.98px) {
+  body.sidebar-open .sidebar { transform: translateX(0); position: fixed; z-index: 1045; height: 100%; top: 0; left: 0; }
+  .sidebar { transform: translateX(-110%); transition: transform .25s ease-in-out; width: 260px; }
+  .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1040; display:none; }
+  body.sidebar-open .sidebar-backdrop { display:block; }
+}
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  .sidebar { transform: none !important; }
+}
+
+/* Table container that fits within the viewport and keeps pagination visible */
+.table-container { display:flex; flex-direction:column; gap:1rem; height: calc(100vh - 200px); }
+.table-scroll { overflow:auto; border-radius: .5rem; border: 1px solid rgba(0,0,0,0.04); }
+.table-scroll table { margin-bottom: 0; }
+.table-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex:0 0 auto; }
+
+/* Smaller screens should allow natural flow */
+@media (max-width: 767.98px) {
+  .table-container { height: auto; }
+  .table-scroll { overflow: visible; border: none; }
+  .table-footer { flex-direction: column; align-items: stretch; gap: .5rem; }
+}

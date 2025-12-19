@@ -1,0 +1,22 @@
+/* Small custom tweaks */
+body { background: #f8f9fa; }
+label.form-label { font-weight: 600; }
+
+/* Sidebar layout */
+.sidebar { min-height: 100vh; padding-top: 1rem; }
+.sidebar .nav-link { color: #333; }
+.sidebar .nav-link.active, .sidebar .nav-link:hover { color: var(--bs-primary); font-weight: 600; }
+
+/* Main content spacing */
+.main-content { padding-top: 1rem; }
+
+/* Pagination center */
+.pagination { justify-content: center; }
+
+/* Small-screen improvements */
+.sidebar-backdrop { display: none; }
+
+@media (max-width: 767.98px) {
+  .sidebar { min-height: auto; }
+  .sidebar-backdrop { display: none; }
+}
